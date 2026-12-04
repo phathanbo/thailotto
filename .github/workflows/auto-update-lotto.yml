@@ -1,0 +1,28 @@
+name: Auto Fetch Thai Lottery
+
+on:
+  schedule:
+    # รันทุกวันเวลา 09:30 UTC (16:30 น. เวลาไทย) และ 10:30 UTC (17:30 น. เวลาไทย)
+    - cron: '30 9 * * *'
+    - cron: '30 10 * * *'
+  workflow_dispatch: # อนุญาตให้กดรันทดสอบเองได้จากหน้าเว็บ GitHub
+
+jobs:
+  fetch-lotto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Lottery Fetcher
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/fetch-lotto.js

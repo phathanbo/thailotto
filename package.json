@@ -1,0 +1,13 @@
+{
+  "name": "thai-lotto-auto-fetcher",
+  "version": "1.0.0",
+  "description": "Thai lottery auto fetcher with Firestore and single-page dashboard",
+  "main": "scripts/fetch-lotto.js",
+  "scripts": {
+    "fetch": "node scripts/fetch-lotto.js",
+    "backfill": "node scripts/backfill-lotto.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
